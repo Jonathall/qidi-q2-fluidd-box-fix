@@ -7,11 +7,14 @@ current data structure; QIDI's own changelog for 01.01.03.01 says
 filament management through Fluidd is not supported — this patch
 makes it work again, properly).
 
-> **Status: bench-tested beta.** Developed and tested on a simulated
-> bench reproducing the Q2 firmware's published data (real
-> Klipper/Moonraker, simulated Box extras, two-way Fluidd ↔ screen
-> tests). **Not yet smoke-tested on a real Q2** — reports from owners
-> are welcome, good or bad. GPL-3.0.
+> **Status: confirmed on a real Q2.** Developed and tested on a
+> simulated bench reproducing the Q2 firmware's published data
+> (real Klipper/Moonraker, simulated Box extras, two-way
+> Fluidd ↔ screen tests), and confirmed working on a real Q2
+> running firmware 01.01.03.04 (Path A drop-in with the live
+> filament database symlink; vendor/type/colour sync between
+> Fluidd and the Box verified). Reports from owners are still
+> welcome, good or bad. GPL-3.0.
 
 ## Firmware compatibility
 
@@ -32,13 +35,13 @@ Everything below describes the fix itself and applies to both
 builds; where a file name or folder differs on .04, it is called
 out.
 
-> **V1.1.0 status: pre-release.** The .04 port is statically
-> validated — syntax check, an inverse test that undoes every edit
-> and reproduces the stock .04 bundle byte for byte, regeneration
-> from clean stock byte for byte, and marker parity with the
-> V1.0.2 patched bundle — but it has **not yet been tested on a
-> real Q2**. The V1.0.2 build for 01.01.03.01–.03 is unchanged.
-> Reports from .04 owners are welcome.
+> **V1.1.0 status: confirmed on real hardware.** The .04 port is
+> statically validated — syntax check, an inverse test that undoes
+> every edit and reproduces the stock .04 bundle byte for byte,
+> regeneration from clean stock byte for byte, and marker parity
+> with the V1.0.2 patched bundle — and has been confirmed working
+> on a real Q2 running 01.01.03.04. The V1.0.2 build for
+> 01.01.03.01–.03 is unchanged.
 
 > ---
 > ## ⚠️ READ FIRST — Where the files go
@@ -265,9 +268,6 @@ This fix differs on points that were reproduced on the bench
 
 ## Known limitations
 
-- **V1.1.0 (firmware 01.01.03.04) is pre-release.** It is
-  statically validated only (syntax, inverse test, regeneration,
-  marker parity — see above) and has not yet run on a real Q2.
 - **Firmware .04 renamed six filaments in the printer's own
   catalogue**: ABS-GF → ABS-GF25, ABS Rapido Metal → ABS Metal
   Rapido, ABS Odorless → Odorless ABS, PLA Rapido Matte → PLA
@@ -279,11 +279,12 @@ This fix differs on points that were reproduced on the bench
   the firmware's own slot index instead of the mapped table entry
   — no wrong assignment, just a less precise label — until the
   map is refreshed from a real .04 machine.
-- **Beta until a real Q2 smoke test.** The bench reproduces the
-  firmware's published contract; only a physical printer proves the
-  last mile (notably whether the firmware publishes an operation
+- **Bench-first development.** The bench reproduces the firmware's
+  published contract; a real Q2 on 01.01.03.04 has confirmed the
+  install and vendor/type/colour sync. One behaviour remains
+  bench-verified only: whether the firmware publishes an operation
   state for the panel lock — the lock engages when it is present
-  and falls back to stock behaviour when it is not).
+  and falls back to stock behaviour when it is not.
 - A resolved identity may carry the vendor form « Bambu Lab »
   where the printer's database says « Bambu »; the patch
   canonicalizes known aliases before comparing and writes the
